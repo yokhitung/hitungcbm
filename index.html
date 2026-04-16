@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>CBM & Sepatu Calculator</title>
+  <style>
+    body { font-family: Arial; padding: 20px; }
+    input { margin: 5px; padding: 5px; }
+    table { border-collapse: collapse; margin-top: 20px; }
+    td, th { border: 1px solid #000; padding: 8px; text-align: center; }
+    button { padding: 10px; margin-top: 10px; }
+  </style>
+</head>
+<body>
+
+<h2>CBM & Sepatu Calculator</h2>
+
+<h3>Input</h3>
+Total Koli: <input type="number" id="totalKoli"><br>
+Total CBM: <input type="number" id="totalCBM" step="0.001"><br>
+Total Pcs Sepatu: <input type="number" id="totalPcs"><br><br>
+
+Brand Biasa (pcs): <input type="number" id="brandBiasa"><br>
+Nike/Adidas (pcs): <input type="number" id="nikeAdidas"><br>
+
+<button onclick="hitung()">Hitung</button>
+
+<h3>Hasil</h3>
+
+<table>
+  <tr>
+    <th>Kategori</th>
+    <th>Pcs</th>
+    <th>%</th>
+    <th>Koli</th>
+    <th>CBM</th>
+  </tr>
+  <tr>
+    <td>No Brand</td>
+    <td id="nb_pcs">-</td>
+    <td id="nb_persen">-</td>
+    <td>-</td>
+    <td>-</td>
+  </tr>
+  <tr>
+    <td>Brand Biasa</td>
+    <td id="bb_pcs">-</td>
+    <td id="bb_persen">-</td>
+    <td id="bb_koli">-</td>
+    <td id="bb_cbm">-</td>
+  </tr>
+  <tr>
+    <td>Nike / Adidas</td>
+    <td id="na_pcs">-</td>
+    <td id="na_persen">-</td>
+    <td id="na_koli">-</td>
+    <td id="na_cbm">-</td>
+  </tr>
+  <tr>
+    <th>Total</th>
+    <th id="t_pcs">-</th>
+    <th>100%</th>
+    <th id="t_koli">-</th>
+    <th id="t_cbm">-</th>
+  </tr>
+</table>
+
+<script>
+function hitung() {
+  let totalKoli = parseFloat(document.getElementById("totalKoli").value);
+  let totalCBM = parseFloat(document.getElementById("totalCBM").value);
+  let totalPcs = parseFloat(document.getElementById("totalPcs").value);
+
+  let brandBiasa = parseFloat(document.getElementById("brandBiasa").value);
+  let nikeAdidas = parseFloat(document.getElementById("nikeAdidas").value);
+
+  let noBrand = totalPcs - (brandBiasa + nikeAdidas);
+
+  // Persentase
+  let bb_persen = (brandBiasa / totalPcs) * 100;
+  let na_persen = (nikeAdidas / totalPcs) * 100;
+  let nb_persen = (noBrand / totalPcs) * 100;
+
+  // Koli & CBM (proporsional)
+  let bb_koli = (bb_persen / 100) * totalKoli;
+  let na_koli = (na_persen / 100) * totalKoli;
+
+  let bb_cbm = (bb_persen / 100) * totalCBM;
+  let na_cbm = (na_persen / 100) * totalCBM;
+
+  // Output
+  document.getElementById("nb_pcs").innerText = noBrand;
+  document.getElementById("nb_persen").innerText = nb_persen.toFixed(2) + "%";
+
+  document.getElementById("bb_pcs").innerText = brandBiasa;
+  document.getElementById("bb_persen").innerText = bb_persen.toFixed(2) + "%";
+  document.getElementById("bb_koli").innerText = bb_koli.toFixed(0);
+  document.getElementById("bb_cbm").innerText = bb_cbm.toFixed(3);
+
+  document.getElementById("na_pcs").innerText = nikeAdidas;
+  document.getElementById("na_persen").innerText = na_persen.toFixed(2) + "%";
+  document.getElementById("na_koli").innerText = na_koli.toFixed(0);
+  document.getElementById("na_cbm").innerText = na_cbm.toFixed(3);
+
+  document.getElementById("t_pcs").innerText = totalPcs;
+  document.getElementById("t_koli").innerText = totalKoli;
+  document.getElementById("t_cbm").innerText = totalCBM;
+}
+</script>
+
+</body>
+</html>
